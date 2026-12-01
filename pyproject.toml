@@ -5,7 +5,7 @@ description = "Valxel integration connector template: signed webhooks in, vendor
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115,<1",
-  "pyyaml>=6.0,<7",
+  "pyyaml>=6.0.4,<7",
   "jsonschema>=4.20,<5",
   "psycopg[binary]>=3.3.9,<4",
   "psycopg-pool>=3.2,<4",
