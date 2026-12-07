@@ -29,6 +29,8 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any, Protocol
 
+from opentelemetry.propagate import inject
+
 
 @dataclass(frozen=True)
 class Outgoing:
@@ -36,6 +38,14 @@ class Outgoing:
     key: str
     value: dict[str, Any]
     headers: dict[str, str]
+
+    def __post_init__(self) -> None:
+        # The trace the event was written in goes with it (W3C traceparent), so whoever consumes it
+        # continues that trace. The outbox keeps the headers, so it survives the relay.
+        carrier: dict[str, str] = {}
+        inject(carrier)
+        if carrier and "traceparent" not in self.headers:
+            object.__setattr__(self, "headers", {**self.headers, **carrier})
 
 
 @dataclass(frozen=True)
