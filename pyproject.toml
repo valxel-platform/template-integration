@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Valxel integration connector template: signed webhooks in, vendor API calls out, with an inbox and outbox, data contracts, an egress allowlist and an audit trail."
 requires-python = ">=3.12"
 dependencies = [
-  "fastapi>=0.115,<1",
+  "fastapi>=0.165.0,<1",
   "pyyaml>=6.0,<7",
   "jsonschema>=4.20,<5",
   "psycopg[binary]>=3.3.9,<4",
