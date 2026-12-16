@@ -4,9 +4,9 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from valxel.audit import Auditor, MemorySink
 
 import integration.mapping  # noqa: F401 - registers the example handlers
-from integration.audit import Auditor, MemorySink
 from integration.config import load
 from integration.contracts import Contracts
 from integration.secrets import Secrets

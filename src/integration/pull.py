@@ -52,8 +52,8 @@ from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 from prometheus_client import Gauge
+from valxel.audit import Actor, Auditor
 
-from .audit import Actor, Auditor
 from .config import Config, Pull
 from .contracts import ContractError, Contracts, count
 from .handlers import PULL, Delete, Emit

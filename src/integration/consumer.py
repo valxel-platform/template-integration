@@ -25,9 +25,9 @@ from typing import Any
 
 from opentelemetry import trace
 from opentelemetry.propagate import extract
+from valxel import cohorts, events
+from valxel.audit import Actor, Auditor, AuditUnavailable, Outcome
 
-from . import cohorts, events
-from .audit import Actor, Auditor, AuditUnavailable, Outcome
 from .contracts import ContractError, Contracts, count
 from .handlers import OUTBOUND, Permanent
 from .store import Store

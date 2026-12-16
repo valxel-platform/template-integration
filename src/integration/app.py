@@ -19,10 +19,11 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, REGISTRY, generate_latest
+from valxel import cohorts, events, telemetry
+from valxel.audit import Auditor, make_sink, require_encryption
 
-from . import cohorts, errors, events, flags, http_metrics, management, telemetry
+from . import errors, flags, http_metrics, management
 from . import mapping as _mapping  # noqa: F401 - registers the handlers
-from .audit import Auditor, make_sink, require_encryption
 from .component import COMPONENT
 from .config import Config, Webhook, load
 from .contracts import Contracts, summary_line

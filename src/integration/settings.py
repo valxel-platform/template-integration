@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     database_url: str = ""
     kafka_bootstrap: str = ""
     kafka_config: dict[str, str] = {}  # security.protocol, sasl.*: as the platform's kafka-user gives them
-    # Audit trail (audit.py): "kafka" in deployed environments, "log" locally. Required (data isn't
+    # Audit trail (valxel.audit): "kafka" in deployed environments, "log" locally. Required (data isn't
     # accepted or sent without its record) for payments and PHI unless set.
     audit_sink: str = "log"
     audit_kafka_bootstrap: str = ""
