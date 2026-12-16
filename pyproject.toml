@@ -5,7 +5,7 @@ description = "Valxel integration connector template: signed webhooks in, vendor
 requires-python = ">=3.12"
 dependencies = [
   "valxel[kafka,metrics,fastapi] @ git+https://github.com/valxel-platform/valxel-py@v0.1.0",
-  "fastapi>=0.115,<1",
+  "fastapi>=0.166.0,<1",
   "pyyaml>=6.0,<7",
   "jsonschema>=4.20,<5",
   "psycopg[binary]>=3.3.9,<4",
