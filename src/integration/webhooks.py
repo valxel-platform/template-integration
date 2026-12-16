@@ -32,8 +32,10 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from . import events, flags
-from .audit import Actor, Auditor, AuditUnavailable, Outcome
+from valxel import events
+from valxel.audit import Actor, Auditor, AuditUnavailable, Outcome
+
+from . import flags
 from .config import Config, Webhook
 from .contracts import ContractError, Contracts, count
 from .handlers import INBOUND

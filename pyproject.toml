@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Valxel integration connector template: signed webhooks in, vendor API calls out, with an inbox and outbox, data contracts, an egress allowlist and an audit trail."
 requires-python = ">=3.12"
 dependencies = [
+  "valxel[kafka,metrics,fastapi] @ git+https://github.com/valxel-platform/valxel-py@v0.1.0",
   "fastapi>=0.115,<1",
   "pyyaml>=6.0,<7",
   "jsonschema>=4.20,<5",
@@ -35,6 +36,9 @@ dev = ["pytest>=9.2", "pytest-cov>=7.1", "ruff>=0.17", "mypy>=2.4", "types-pyyam
 [build-system]
 requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true  # the platform library, pinned by tag (one version per product)
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/integration"]
